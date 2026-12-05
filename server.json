@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.thecharterdesk/yacht-charter",
-  "description": "Live availability and prices for ~11,000 charter yachts, with current deals and written quotes.",
+  "description": "Live prices, availability and deals on 11,900+ charter yachts worldwide, with written quotes.",
   "title": "The Charter Desk",
   "version": "1.0.3",
   "websiteUrl": "https://thecharterdesk.com/mcp",
