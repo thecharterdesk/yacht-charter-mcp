@@ -24,6 +24,19 @@ Live prices, availability and deals on 11,900+ charter yachts worldwide, with wr
 
 The argument names of every tool are in `tools/list` and on the [docs page](https://thecharterdesk.com/mcp/docs); a name the tool does not list is refused, with the right one named.
 
+## Arguments and answers
+
+As `tools/list` declares them on the live server (build 8c934eb84). Each answer carries exactly the fields its output schema declares.
+
+| Tool | Arguments | Answer fields |
+|---|---|---|
+| `search_yachts` | `from`, `to`, `nights`, `party`, `product`, `text`, `kind`, `place`, `placeId`, `nearLat`, `nearLon`, `nearKm`, `page`, `pageSize`, `priceMin`, `priceMax`, `discountOnly`, `sort`, `cursor`, `limit` | `items`, `total`, `cursor`, `page`, `pageSize`, `withoutPhoto`, `matched`, `nearby`, `read`, `order`, `freshness`, `checkedAt`, `nextStep`, `noPlace`, `readAs`, `suggestions`, `noMatch`, `cardView`, `browsing` |
+| `list_places` | `text`, `level`, `cursor`, `limit` | `places`, `counts`, `placesPage`, `freshness`, `browsing` |
+| `get_yacht` | `id` (required), `from`, `to`, `party`, `cursor`, `limit` | `id`, `href`, `freshness`, `checkedAt`, `yacht`, `names`, `place`, `bases`, `stayRule`, `prices`, `pricesPage`, `availability`, `holds`, `deposits`, `stay`, `nextStep`, `quote`, `cardView`, `browsing` |
+| `price_range` | `place` (required), `month`, `nights` (required), `party` (required) | `place`, `placeId`, `month`, `nights`, `currency`, `items`, `range`, `thin`, `cheapest`, `months`, `monthNote`, `read`, `aiDiscount`, `cardView`, `browsing` |
+| `best_deals` | `from`, `to`, `nights`, `party`, `product`, `text`, `kind`, `place`, `placeId`, `nearLat`, `nearLon`, `nearKm`, `page`, `pageSize`, `priceMin`, `priceMax`, `discountOnly`, `sort`, `cursor`, `limit` | `items`, `total`, `cursor`, `page`, `pageSize`, `withoutPhoto`, `matched`, `nearby`, `read`, `order`, `freshness`, `checkedAt`, `nextStep`, `noPlace`, `readAs`, `suggestions`, `noMatch`, `cardView`, `browsing` |
+| `request_quote` | `email`, `phone`, `session`, `name`, `items` (required), `from`, `to`, `party`, `notes` | `status`, `enquiryRef`, `nextStep`, `session`, `sessionExpiresAt`, `aiDiscount` |
+
 ## Try it
 
 - "Find a catamaran in Croatia for 8 people, first week of July"
