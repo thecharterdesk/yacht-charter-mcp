@@ -7,6 +7,7 @@
 Live prices, availability and deals on 11,900+ charter yachts worldwide, with written quotes: sailboats, catamarans, motor yachts, gulets and houseboats, with live prices and real availability. Ask for a boat by place, dates and group size, compare prices, and request a written quote from [The Charter Desk](https://thecharterdesk.com).
 
 - **Endpoint:** `https://thecharterdesk.com/mcp` (Streamable HTTP, remote, nothing to install)
+- **Protocol:** MCP `2026-07-28` only. No handshake and no session: start with `server/discover`, and send `MCP-Protocol-Version`, `Mcp-Method` and (on `tools/call`) `Mcp-Name` with every request. A client on an earlier version gets HTTP 400 with code `-32022` naming this one.
 - **Docs:** [thecharterdesk.com/mcp/docs](https://thecharterdesk.com/mcp/docs), generated from the server itself
 - **Registry:** `com.thecharterdesk/yacht-charter` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/com.thecharterdesk%2Fyacht-charter/versions/latest)
 - **Auth:** none. The five read tools need no sign-in. `request_quote` needs the guest's own email or phone, passed by the assistant, or a session from an earlier answer; a guest can also sign in with OAuth (a code sent to their email).
