@@ -27,7 +27,7 @@ The argument names of every tool are in `tools/list` and on the [docs page](http
 
 ## Arguments and answers
 
-As `tools/list` declares them on the live server (build 8c934eb84). Each answer carries exactly the fields its output schema declares.
+As `tools/list` declares them on the live server (build c83cb48ac, protocol 2026-07-28). Each answer carries exactly the fields its output schema declares. This section is written by a job from the live server; do not edit it by hand.
 
 | Tool | Arguments | Answer fields |
 |---|---|---|
