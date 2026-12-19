@@ -10,7 +10,7 @@ Live prices, availability and deals on 11,900+ charter yachts worldwide, with wr
 - **Protocol:** MCP `2026-07-28` only. No handshake and no session: start with `server/discover`, and send `MCP-Protocol-Version`, `Mcp-Method` and (on `tools/call`) `Mcp-Name` with every request. A client on an earlier version gets HTTP 400 with code `-32022` naming this one.
 - **Docs:** [thecharterdesk.com/mcp/docs](https://thecharterdesk.com/mcp/docs), generated from the server itself
 - **Registry:** `com.thecharterdesk/yacht-charter` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/com.thecharterdesk%2Fyacht-charter/versions/latest)
-- **Auth:** none. The five read tools need no sign-in. `request_quote` needs the guest's own email or phone, passed by the assistant, or a session from an earlier answer; a guest can also sign in with OAuth (a code sent to their email).
+- **Auth:** none. The six read tools need no sign-in. `request_quote` needs the guest's own email or phone, passed by the assistant, or a session from an earlier answer; a guest can also sign in with OAuth (a code sent to their email).
 
 ## Tools
 
@@ -19,6 +19,7 @@ Live prices, availability and deals on 11,900+ charter yachts worldwide, with wr
 | `search_yachts` | Search yachts by place, dates, party, kind of boat (`kind`), how it is sold (`product`), words in the name or model, a price range or a map point, with live prices and availability | read |
 | `list_places` | The regions, countries, areas, towns and bases yachts leave from, each with its id and how many yachts it has | read |
 | `get_yacht` | One yacht's facts and terms, and for a stay its price, extras, total and whether it is free | read |
+| `show_yachts` | Shows the person one card with exactly the yachts the assistant names, each on its own stay: photo, price, required extras, total where the source states it, and the link | read |
 | `price_range` | What a stay of a given number of nights costs in a place and month | read |
 | `best_deals` | Discounted departures, with the same filters as `search_yachts` | read |
 | `request_quote` | Asks the desk for a formal quote on one or more yachts. The desk sends a written quote, with every cost on it, to the guest's own email or phone. Nothing is booked or paid; the guest confirms the booking with the desk. | write |
