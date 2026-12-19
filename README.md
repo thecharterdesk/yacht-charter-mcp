@@ -7,7 +7,7 @@
 Live prices, availability and deals on 11,900+ charter yachts worldwide, with written quotes: sailboats, catamarans, motor yachts, gulets and houseboats, with live prices and real availability. Ask for a boat by place, dates and group size, compare prices, and request a written quote from [The Charter Desk](https://thecharterdesk.com).
 
 - **Endpoint:** `https://thecharterdesk.com/mcp` (Streamable HTTP, remote, nothing to install)
-- **Protocol:** MCP `2026-07-28` only. No handshake and no session: start with `server/discover`, and send `MCP-Protocol-Version`, `Mcp-Method` and (on `tools/call`) `Mcp-Name` with every request. A client on an earlier version gets HTTP 400 with code `-32022` naming this one.
+- **Protocol:** MCP `2026-07-28`, `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05` only. No handshake and no session: start with `server/discover`, and send `MCP-Protocol-Version`, `Mcp-Method` and (on `tools/call`) `Mcp-Name` with every request. A client on an earlier version gets HTTP 400 with code `-32022` naming this one.
 - **Docs:** [thecharterdesk.com/mcp/docs](https://thecharterdesk.com/mcp/docs), generated from the server itself
 - **Registry:** `com.thecharterdesk/yacht-charter` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/com.thecharterdesk%2Fyacht-charter/versions/latest)
 - **Auth:** none. The six read tools need no sign-in. `request_quote` needs the guest's own email or phone, passed by the assistant, or a session from an earlier answer; a guest can also sign in with OAuth (a code sent to their email).
@@ -28,15 +28,16 @@ The argument names of every tool are in `tools/list` and on the [docs page](http
 
 ## Arguments and answers
 
-As `tools/list` declares them on the live server (protocol 2026-07-28). Each answer carries exactly the fields its output schema declares. This section is written by a job from the live server; do not edit it by hand.
+As `tools/list` declares them on the live server (protocol 2026-07-28, 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05). Each answer carries exactly the fields its output schema declares. This section is written by a job from the live server; do not edit it by hand.
 
 | Tool | Arguments | Answer fields |
 |---|---|---|
-| `search_yachts` | `from`, `to`, `nights`, `party`, `product`, `text`, `kind`, `place`, `placeId`, `nearLat`, `nearLon`, `nearKm`, `page`, `pageSize`, `priceMin`, `priceMax`, `discountOnly`, `sort`, `cursor`, `limit` | `items`, `total`, `cursor`, `page`, `pageSize`, `withoutPhoto`, `matched`, `nearby`, `read`, `order`, `freshness`, `checkedAt`, `nextStep`, `noPlace`, `readAs`, `suggestions`, `noMatch`, `cardView`, `browsing` |
-| `list_places` | `text`, `level`, `cursor`, `limit` | `places`, `counts`, `placesPage`, `freshness`, `browsing` |
-| `get_yacht` | `id` (required), `from`, `to`, `party`, `cursor`, `limit` | `id`, `href`, `freshness`, `checkedAt`, `yacht`, `names`, `place`, `bases`, `stayRule`, `prices`, `pricesPage`, `availability`, `holds`, `deposits`, `stay`, `nextStep`, `quote`, `cardView`, `browsing` |
-| `price_range` | `place` (required), `month`, `nights` (required), `party` (required) | `place`, `placeId`, `month`, `nights`, `currency`, `items`, `range`, `thin`, `cheapest`, `months`, `monthNote`, `read`, `aiDiscount`, `cardView`, `browsing` |
-| `best_deals` | `from`, `to`, `nights`, `party`, `product`, `text`, `kind`, `place`, `placeId`, `nearLat`, `nearLon`, `nearKm`, `page`, `pageSize`, `priceMin`, `priceMax`, `discountOnly`, `sort`, `cursor`, `limit` | `items`, `total`, `cursor`, `page`, `pageSize`, `withoutPhoto`, `matched`, `nearby`, `read`, `order`, `freshness`, `checkedAt`, `nextStep`, `noPlace`, `readAs`, `suggestions`, `noMatch`, `cardView`, `browsing` |
+| `search_yachts` | `ask`, `from`, `to`, `nights`, `party`, `product`, `text`, `kind`, `place`, `placeId`, `placeAny`, `nearLat`, `nearLon`, `nearKm`, `page`, `pageSize`, `priceMin`, `priceMax`, `discountOnly`, `roomsMin`, `equipment`, `withCrew`, `licenceFree`, `sort`, `cursor`, `limit` | `understood`, `items`, `nearest`, `instead`, `window`, `total`, `cursor`, `page`, `pageSize`, `withoutPhoto`, `matched`, `alsoNamed`, `nearby`, `read`, `order`, `sortedBy`, `freshness`, `checkedAt`, `nextStep`, `noPlace`, `readAs`, `suggestions`, `noMatch`, `products`, `kinds`, `textNote`, `browsing` |
+| `list_places` | `text`, `level`, `cursor`, `limit` | `understood`, `places`, `counts`, `placesPage`, `freshness`, `browsing` |
+| `get_yacht` | `id` (required), `from`, `to`, `nights`, `party`, `cursor`, `limit` | `id`, `href`, `freshness`, `checkedAt`, `yacht`, `names`, `place`, `bases`, `stayRule`, `prices`, `pricesPage`, `availability`, `holds`, `deposits`, `stay`, `nextStep`, `quote`, `browsing` |
+| `show_yachts` | `items` (required), `from`, `to`, `party` | `items`, `cardView` |
+| `price_range` | `ask`, `place` (required), `month`, `kind`, `nights` (required), `party` | `understood`, `place`, `matched`, `placeId`, `month`, `nights`, `currency`, `items`, `range`, `thin`, `cheapest`, `months`, `monthNote`, `read`, `browsing` |
+| `best_deals` | `ask`, `from`, `to`, `nights`, `party`, `product`, `text`, `kind`, `place`, `placeId`, `placeAny`, `nearLat`, `nearLon`, `nearKm`, `page`, `pageSize`, `priceMin`, `priceMax`, `discountOnly`, `roomsMin`, `equipment`, `withCrew`, `licenceFree`, `sort`, `cursor`, `limit` | `understood`, `items`, `otherOrder`, `total`, `cursor`, `page`, `pageSize`, `withoutPhoto`, `matched`, `alsoNamed`, `nearby`, `read`, `order`, `sortedBy`, `freshness`, `checkedAt`, `nextStep`, `noPlace`, `readAs`, `suggestions`, `noMatch`, `products`, `kinds`, `textNote`, `browsing` |
 | `request_quote` | `email`, `phone`, `session`, `name`, `items` (required), `from`, `to`, `party`, `notes` | `status`, `enquiryRef`, `nextStep`, `session`, `sessionExpiresAt`, `aiDiscount` |
 
 ## Try it
