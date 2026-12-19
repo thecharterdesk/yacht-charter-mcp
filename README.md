@@ -2,6 +2,8 @@
 
 # The Charter Desk MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-thecharterdesk-yacht-charter-mcp-501d8c12/badge.svg)](https://www.tensorblock.co/mcp/servers/github-thecharterdesk-yacht-charter-mcp-501d8c12)
+
 [![mcptry](https://mcptry.com/badge/com.thecharterdesk/yacht-charter)](https://mcptry.com/servers/com.thecharterdesk/yacht-charter)
 
 Live prices, availability and deals on 11,900+ charter yachts worldwide, with written quotes: sailboats, catamarans, motor yachts, gulets and houseboats, with live prices and real availability. Ask for a boat by place, dates and group size, compare prices, and request a written quote from [The Charter Desk](https://thecharterdesk.com).
