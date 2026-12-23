@@ -38,7 +38,7 @@ As `tools/list` declares them on the live server (protocol 2026-07-28, 2025-11-2
 | `show_yachts` | `items` (required), `from`, `to`, `party` | `items`, `checkedNote`, `cardView` |
 | `price_range` | `ask`, `place` (required), `month`, `kind`, `nights` (required), `party` | `understood`, `place`, `matched`, `placeId`, `month`, `nights`, `currency`, `items`, `range`, `thin`, `cheapest`, `months`, `monthNote`, `read`, `browsing` |
 | `best_deals` | `ask`, `from`, `to`, `nights`, `party`, `product`, `text`, `kind`, `place`, `placeId`, `placeAny`, `nearLat`, `nearLon`, `nearKm`, `page`, `pageSize`, `priceMin`, `priceMax`, `discountOnly`, `roomsMin`, `equipment`, `withCrew`, `licenceFree`, `sort`, `cursor`, `limit` | `understood`, `items`, `otherOrder`, `window`, `total`, `cursor`, `page`, `pageSize`, `withoutPhoto`, `matched`, `alsoNamed`, `nearby`, `read`, `order`, `sortedBy`, `freshness`, `checkedAt`, `checkedNote`, `nextStep`, `noPlace`, `readAs`, `suggestions`, `noMatch`, `products`, `kinds`, `textNote`, `browsing` |
-| `request_quote` | `email`, `phone`, `session`, `name`, `items` (required), `from`, `to`, `party`, `notes` | `status`, `enquiryRef`, `nextStep`, `session`, `sessionExpiresAt`, `aiDiscount` |
+| `request_quote` | `email`, `phone`, `name`, `items` (required), `from`, `to`, `party`, `notes` | `status`, `enquiryRef`, `nextStep`, `aiDiscount` |
 
 ## Try it
 
