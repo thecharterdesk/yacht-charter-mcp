@@ -3,7 +3,7 @@
   "name": "com.thecharterdesk/yacht-charter",
   "description": "Live prices, availability and deals on 11,900+ charter yachts worldwide, with written quotes.",
   "title": "The Charter Desk",
-  "version": "1.0.1317",
+  "version": "1.0.1318",
   "websiteUrl": "https://thecharterdesk.com/mcp",
   "remotes": [
     {
@@ -13,7 +13,7 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "toolsFingerprint": "3172d5588b8e3a31"
+      "toolsFingerprint": "2053e7368eb3d059"
     }
   }
 }
